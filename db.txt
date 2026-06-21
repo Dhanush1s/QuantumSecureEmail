@@ -1,0 +1,20 @@
+CREATE DATABASE IF NOT EXISTS SecureEmail;
+
+USE SecureEmail;
+
+CREATE TABLE IF NOT EXISTS user_signup (
+    username VARCHAR(50) PRIMARY KEY,
+    password VARCHAR(255),
+    phone_no VARCHAR(50),
+    email VARCHAR(100),
+    address VARCHAR(255)
+);
+
+CREATE TABLE IF NOT EXISTS emails (
+    mail_id INT PRIMARY KEY,
+    sender_name VARCHAR(50),
+    receiver_name VARCHAR(50),
+    send_date VARCHAR(150),
+    subject VARCHAR(150),
+    attached_file VARCHAR(150)
+);

@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Login - Quantum Secure Email</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="{% static 'default.css' %}" rel="stylesheet" type="text/css">
+</head>
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="nav-logo">
+                Quantum Secure Email
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li><a href="{% url 'UserLogin' %}" class="active">User Login</a></li>
+                <li><a href="{% url 'Register' %}">New User Signup</a></li>
+            </ul>
+        </nav>
+
+        <!-- Login Section -->
+        <section class="auth-section">
+
+            <div class="auth-card">
+
+                <div class="auth-icon">🔐</div>
+
+                <h1>User Login</h1>
+
+                <p class="auth-subtitle">
+                    Login to access your secure encrypted email dashboard.
+                </p>
+
+                {% if data %}
+                <div class="message-box">
+                    {{ data|safe }}
+                </div>
+                {% endif %}
+
+                <form method="post" action="{% url 'UserLoginAction' %}" class="auth-form">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" name="t1" placeholder="Enter username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" name="t2" placeholder="Enter password" required>
+                    </div>
+
+                    <button type="submit" class="btn primary-btn full-btn">
+                        Login
+                    </button>
+                </form>
+
+                <p class="auth-footer">
+                    New user?
+                    <a href="{% url 'Register' %}">Create an account</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+</html>

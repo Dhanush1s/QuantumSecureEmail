@@ -1,0 +1,106 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Compose Secure Mail - Quantum Secure Email</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<link href="{% static 'default.css' %}" rel="stylesheet" type="text/css">
+```
+
+</head>
+<body>
+
+```
+<div class="page-wrapper">
+
+    <nav class="navbar">
+        <div class="nav-logo">
+            Quantum Secure Email
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="{% url 'ComposeMail' %}" class="active">Compose Mail</a></li>
+            <li><a href="{% url 'Inbox' %}">Inbox</a></li>
+            <li><a href="{% url 'SentMail' %}">Sent Mail</a></li>
+            <li><a href="{% url 'ViewEmail' %}">All Mails</a></li>
+            <li><a href="{% url 'Logout' %}" class="logout-link">Logout</a></li>
+        </ul>
+    </nav>
+
+    <section class="compose-section">
+
+        <div class="compose-card">
+
+            <div class="auth-icon">✉️</div>
+
+            <h1>Compose Secure Email</h1>
+
+            <p class="auth-subtitle">
+                Send encrypted messages and protected attachments using
+                quantum-inspired key generation with AES encryption.
+            </p>
+
+            {% if data %}
+            <div class="message-box">
+                {{ data|safe }}
+            </div>
+            {% endif %}
+
+            <form method="post" action="{% url 'ComposeMailAction' %}" enctype="multipart/form-data" class="auth-form">
+                {% csrf_token %}
+
+                <table class="compose-table">
+                    {{ data1|safe }}
+
+                    <tr>
+                        <td>Subject</td>
+                        <td>
+                            <input type="text" name="t2" placeholder="Enter email subject" required>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Message</td>
+                        <td>
+                            <textarea name="t3" placeholder="Type your secure message here..." required></textarea>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Attachment</td>
+                        <td>
+                            <input type="file" name="t4">
+                            <small style="display:block;margin-top:5px;color:#666;">
+                                Optional - You can send mail with or without attachment
+                            </small>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="2">
+                            <button type="submit" class="btn primary-btn full-btn">
+                                Encrypt & Send Mail
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+
+            <div class="info-note">
+                <strong>Note:</strong> Message and attachment will be encrypted before storage.
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+```
+
+</body>
+</html>
